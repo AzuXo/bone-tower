@@ -36,14 +36,15 @@ SHOP = {
 # Bosses should be placed near the stairs/exit.
 FLOOR_ENEMIES = [
     # Floor 0 — The Damp Cellar
+    # Grass patches: rows 3-4 (cols 2,6), rows 11-12 (cols 6,12), rows 19-20 (cols 18,22)
     [
-        (7,  4,  "giant_rat"),
-        (22, 4,  "giant_rat"),
-        (13, 11, "goblin"),
-        (30, 11, "goblin"),
-        (10, 20, "goblin"),
-        (26, 20, "goblin"),
-        (35, 14, "goblin_king"),   # boss
+        (3,  3,  "giant_rat"),    # NW grass
+        (7,  4,  "giant_rat"),    # NW grass
+        (6,  11, "goblin"),       # mid-left grass
+        (12, 12, "goblin"),       # mid-left grass
+        (18, 19, "goblin"),       # mid-right grass
+        (22, 20, "goblin"),       # mid-right grass
+        (33, 25, "goblin_king"),  # boss — guards stairs
     ],
     # Floor 1 — The Bone Halls
     [
