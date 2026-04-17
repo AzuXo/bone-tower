@@ -3,6 +3,7 @@ import random
 import pygame
 from sprites import draw_combat_sprite, combat_sprite_size
 from data import ITEMS
+import sound
 
 # Colors
 OVERLAY  = (0, 0, 0, 180)
@@ -99,6 +100,7 @@ class CombatScreen:
     def _enemy_attack(self):
         raw = random.randint(self.enemy.atk - 1, self.enemy.atk + 2)
         dmg = self.player.take_damage(raw)
+        sound.play("hit")
         self._log(f"{self.enemy.name} hits you for {dmg}.", BAD)
         if not self.player.alive:
             self._log("You have fallen...", BAD)
@@ -114,6 +116,7 @@ class CombatScreen:
         self._log(f"+{self.enemy.xp} XP   +{self.enemy.gold} gold", GOOD)
         if leveled:
             self._log(f"LEVEL UP! Now Lv {self.player.level}!", ACCENT)
+            sound.play("levelup")
         self.state = "won"
         self.result = "won"
 

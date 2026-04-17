@@ -8,6 +8,7 @@ from player import Player
 from entities import Enemy
 from save import save_game, load_game, delete_save
 from data import ITEMS, SHOP
+import sound
 
 WIN_W, WIN_H = 960, 640
 FPS = 60
@@ -23,8 +24,24 @@ PANEL  = (30, 24, 18)
 BORDER = (70, 58, 44)
 
 
+def _fade(screen, clock, to_black: bool, steps: int = 18, fps: int = 60):
+    """Fade the current screen to black (to_black=True) or from black (False)."""
+    overlay = pygame.Surface(screen.get_size())
+    overlay.fill((0, 0, 0))
+    snapshot = screen.copy()
+    for i in range(steps + 1):
+        t = i / steps
+        alpha = int(255 * (t if to_black else 1 - t))
+        overlay.set_alpha(alpha)
+        screen.blit(snapshot, (0, 0))
+        screen.blit(overlay, (0, 0))
+        pygame.display.flip()
+        clock.tick(fps)
+
+
 def main():
     pygame.init()
+    sound.init()
     screen = pygame.display.set_mode((WIN_W, WIN_H))
     pygame.display.set_caption("The Bone Tower")
     clock = pygame.time.Clock()
@@ -243,14 +260,14 @@ def main():
                 result = combat.handle(event)
                 if result == "won":
                     world.enemy_defeated(pending)
+                    sound.play("enemy_defeat")
                     do_save()
                     state = "overworld"
-                    # Check if all enemies on this floor are cleared
-                    # (victory happens when dragon is defeated and player steps on stairs)
                 elif result == "fled":
                     state = "overworld"
                 elif result == "dead":
                     delete_save()
+                    sound.play("game_over")
                     state = "overworld"
                     overlay = "game_over"
 
@@ -280,19 +297,32 @@ def main():
                     pending   = map_enemy
                     enemy_obj = Enemy(map_enemy.enemy_id)
                     combat    = CombatScreen(screen, player, enemy_obj)
+                    sound.play("combat_start")
                     state     = "combat"
                 elif kind == "shop":
+                    sound.play("shop")
                     overlay = "shop"
+                elif kind == "pickup":
+                    sound.play("pickup")
+                elif kind == "rest":
+                    sound.play("rest")
                 elif kind == "next_floor":
                     nf = world.floor + 1
                     if nf >= 3:
+                        sound.play("victory")
                         overlay = "victory"
                     else:
+                        sound.play("stairs")
+                        _fade(screen, clock, to_black=True)
                         world.go_to_floor(nf, "down")
                         do_save()
+                        _fade(screen, clock, to_black=False)
                 elif kind == "prev_floor":
+                    sound.play("stairs")
+                    _fade(screen, clock, to_black=True)
                     world.go_to_floor(world.floor - 1, "up")
                     do_save()
+                    _fade(screen, clock, to_black=False)
                 elif kind == "inventory":
                     overlay = "inventory"
 
