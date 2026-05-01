@@ -75,3 +75,53 @@ FLOOR_CHESTS = [
     "chainmail",
     "silver_blade",
 ]
+
+# Special moves per enemy type.
+# First entry (cd=0) is the basic attack used when specials are on cooldown.
+# cd = cooldown in turns before this move can be used again.
+# effect = None | "poison" | "burn" | "stun"
+ENEMY_MOVES = {
+    "giant_rat": [
+        {"name": "Bite",          "dmg_mult": 1.0, "effect": None,     "cd": 0},
+        {"name": "Gnaw",          "dmg_mult": 1.4, "effect": None,     "cd": 3},
+    ],
+    "goblin": [
+        {"name": "Slash",         "dmg_mult": 1.0, "effect": None,     "cd": 0},
+        {"name": "Throw Rock",    "dmg_mult": 0.7, "effect": "stun",   "cd": 4},
+    ],
+    "skeleton": [
+        {"name": "Bone Strike",   "dmg_mult": 1.0, "effect": None,     "cd": 0},
+        {"name": "Rattle",        "dmg_mult": 0.5, "effect": "stun",   "cd": 4},
+    ],
+    "orc_warrior": [
+        {"name": "Smash",         "dmg_mult": 1.2, "effect": None,     "cd": 0},
+        {"name": "Cleave",        "dmg_mult": 1.6, "effect": None,     "cd": 3},
+    ],
+    "dark_mage": [
+        {"name": "Dark Bolt",     "dmg_mult": 1.0, "effect": None,     "cd": 0},
+        {"name": "Poison Cloud",  "dmg_mult": 0.4, "effect": "poison", "cd": 4},
+        {"name": "Scorch",        "dmg_mult": 0.6, "effect": "burn",   "cd": 5},
+    ],
+    "wraith": [
+        {"name": "Soul Drain",    "dmg_mult": 1.0, "effect": None,     "cd": 0},
+        {"name": "Curse",         "dmg_mult": 0.3, "effect": "poison", "cd": 3},
+    ],
+    "goblin_king": [
+        {"name": "Royal Slash",   "dmg_mult": 1.3, "effect": None,     "cd": 0},
+        {"name": "Thunder Strike","dmg_mult": 2.0, "effect": None,     "cd": 4},
+        {"name": "Poison Arrow",  "dmg_mult": 0.5, "effect": "poison", "cd": 5},
+    ],
+    "bone_lord": [
+        {"name": "Death Blow",    "dmg_mult": 1.4, "effect": None,     "cd": 0},
+        {"name": "Bone Spike",    "dmg_mult": 0.9, "effect": "stun",   "cd": 3},
+        {"name": "Cursed Flame",  "dmg_mult": 0.7, "effect": "burn",   "cd": 4},
+        {"name": "Dark Wave",     "dmg_mult": 1.8, "effect": None,     "cd": 5},
+    ],
+    "dragon": [
+        {"name": "Claw Strike",   "dmg_mult": 1.3, "effect": None,     "cd": 0},
+        {"name": "Fire Breath",   "dmg_mult": 1.1, "effect": "burn",   "cd": 3},
+        {"name": "Venom Spit",    "dmg_mult": 0.6, "effect": "poison", "cd": 4},
+        {"name": "Tail Sweep",    "dmg_mult": 1.7, "effect": "stun",   "cd": 5},
+        {"name": "Inferno",       "dmg_mult": 2.5, "effect": None,     "cd": 7},
+    ],
+}
